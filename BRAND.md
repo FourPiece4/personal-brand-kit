@@ -5,7 +5,7 @@
 ## 1. Central Theme Stylesheet
 Always load the hosted stylesheet in `<head>`:
 ```html
-<link rel="stylesheet" href="https://YOUR-BRAND-URL.pages.dev/theme.css" />
+<link rel="stylesheet" href="https://personal-brand-kit.wpgmjcgdjd.workers.dev/theme.css" />
 ```
 
 ## 2. Always Use CSS Variables (Never Hardcode Colors or Fonts)
