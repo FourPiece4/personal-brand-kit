@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Personal Brand Kit — Live Preview</title>
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    p.subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 1rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.75rem;
+    }
+    .swatch {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--color-surface-muted);
+    }
+    .swatch-color {
+      height: 56px;
+    }
+    .swatch-label {
+      padding: 0.5rem;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .badge {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Personal Brand Kit</h1>
+        <p class="subtitle">Change <code>theme.css</code> once — every connected app updates automatically.</p>
+      </div>
+      <button class="btn" id="themeToggle" type="button">Toggle Light / Dark</button>
+    </header>
+
+    <section class="card">
+      <h2>Color Palette</h2>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-primary);"></div>
+          <div class="swatch-label">--color-primary</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-accent);"></div>
+          <div class="swatch-label">--color-accent</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-bg);"></div>
+          <div class="swatch-label">--color-bg</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-surface);"></div>
+          <div class="swatch-label">--color-surface</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-success);"></div>
+          <div class="swatch-label">--color-success</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-warning);"></div>
+          <div class="swatch-label">--color-warning</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--color-danger);"></div>
+          <div class="swatch-label">--color-danger</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Typography &amp; Components</h2>
+      <p style="margin-top: 0;">
+        Primary UI text uses <strong>--font-sans</strong> (Inter). Numbers, flight codes, and amounts use
+        <span class="font-mono">SK 1423 · 1,240 kr · ARN → CPH</span>.
+      </p>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" type="button">Primary Action</button>
+        <button class="btn" type="button">Secondary Action</button>
+      </div>
+      <div class="badges">
+        <span class="badge" style="background: var(--color-primary-soft); color: var(--color-primary);">PWA Ready</span>
+        <span class="badge" style="background: rgba(22, 163, 74, 0.14); color: var(--color-success);">Synced</span>
+        <span class="badge" style="background: rgba(217, 119, 6, 0.14); color: var(--color-warning);">Offline</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!current) {
+        root.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
+      } else {
+        root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
