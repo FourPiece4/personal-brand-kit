@@ -11,18 +11,18 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* --- Brand Colors (Light Mode) --- */
-  --color-primary: #0f766e;
-  --color-primary-hover: #115e59;
-  --color-primary-soft: rgba(15, 118, 110, 0.12);
-  --color-accent: #10b981;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: rgba(37, 99, 235, 0.12);
+  --color-accent: #0ea5e9;
 
   /* --- Surfaces & Text (Light Mode) --- */
-  --color-bg: #f4f8f6;
+  --color-bg: #f8fafc;
   --color-surface: #ffffff;
-  --color-surface-muted: #e8f1ee;
-  --color-border: #d2e2dc;
-  --color-text: #0f1f1c;
-  --color-text-muted: #526b65;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
 
   /* --- Semantic States --- */
   --color-success: #16a34a;
@@ -47,17 +47,17 @@
 /* Automatic Dark Mode (follows iPhone/macOS system setting) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-primary: #14b8a6;
-    --color-primary-hover: #2dd4bf;
-    --color-primary-soft: rgba(20, 184, 166, 0.18);
-    --color-accent: #34d399;
+    --color-primary: #3b82f6;
+    --color-primary-hover: #60a5fa;
+    --color-primary-soft: rgba(59, 130, 246, 0.18);
+    --color-accent: #38bdf8;
 
-    --color-bg: #0a1412;
-    --color-surface: #11201d;
-    --color-surface-muted: #1a2e2a;
-    --color-border: #26403b;
-    --color-text: #f0fdf9;
-    --color-text-muted: #8fb2aa;
+    --color-bg: #0b1120;
+    --color-surface: #111827;
+    --color-surface-muted: #1e293b;
+    --color-border: #263244;
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -66,17 +66,17 @@
 
 /* Manual Dark Mode Override (data-theme="dark") */
 :root[data-theme='dark'] {
-  --color-primary: #14b8a6;
-  --color-primary-hover: #2dd4bf;
-  --color-primary-soft: rgba(20, 184, 166, 0.18);
-  --color-accent: #34d399;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-soft: rgba(59, 130, 246, 0.18);
+  --color-accent: #38bdf8;
 
-  --color-bg: #0a1412;
-  --color-surface: #11201d;
-  --color-surface-muted: #1a2e2a;
-  --color-border: #26403b;
-  --color-text: #f0fdf9;
-  --color-text-muted: #8fb2aa;
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-muted: #1e293b;
+  --color-border: #263244;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
